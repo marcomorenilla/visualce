@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vista de Detalle de Artículo — Constitución Española 1978</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'light-primary': '#6B0210',
+                        'light-on-primary': '#FFFFFF',
+                        'light-primary-container': '#8B1E24',
+                        'light-on-primary-container': '#FF9D99',
+                        'light-secondary': '#455F87',
+                        'light-on-secondary': '#FFFFFF',
+                        'light-secondary-container': '#B5D0FD',
+                        'light-on-secondary-container': '#3E5980',
+                        'light-tertiary': '#472D00',
+                        'light-on-tertiary': '#FFFFFF',
+                        'light-tertiary-container': '#654100',
+                        'light-on-tertiary-container': '#ECAB4A',
+                        'light-error': '#BA1A1A',
+                        'light-on-error': '#FFFFFF',
+                        'light-error-container': '#FFDAD6',
+                        'light-on-error-container': '#93000A',
+                        'light-background': '#FFF8F7',
+                        'light-on-background': '#241918',
+                        'light-surface': '#FFF8F7',
+                        'light-surface-dim': '#EBD5D3',
+                        'light-surface-bright': '#FFF8F7',
+                        'light-surface-container-lowest': '#FFFFFF',
+                        'light-surface-container-low': '#FFF0EF',
+                        'light-surface-container': '#FFE9E7',
+                        'light-surface-container-high': '#FAE3E1',
+                        'light-surface-container-highest': '#F4DDDC',
+                        'light-on-surface': '#241918',
+                        'light-surface-variant': '#FCDBD9',
+                        'light-on-surface-variant': '#584140',
+                        'light-outline': '#8B716F',
+                        'light-outline-variant': '#DFBFBD',
+                        'light-inverse-surface': '#3B2D2C',
+                        'light-inverse-on-surface': '#FFEDEB',
+                        'light-inverse-primary': '#FFB3B0',
+                        'dark-primary': '#FFB3B0',
+                        'dark-on-primary': '#68000F',
+                        'dark-primary-container': '#8B1E24',
+                        'dark-on-primary-container': '#FF9D99',
+                        'dark-secondary': '#ADC8F5',
+                        'dark-on-secondary': '#133155',
+                        'dark-secondary-container': '#2F4A70',
+                        'dark-on-secondary-container': '#9FBAE6',
+                        'dark-tertiary': '#FDBA57',
+                        'dark-on-tertiary': '#452B00',
+                        'dark-tertiary-container': '#654100',
+                        'dark-on-tertiary-container': '#ECAB4A',
+                        'dark-error': '#FFB4AB',
+                        'dark-on-error': '#690005',
+                        'dark-error-container': '#93000A',
+                        'dark-on-error-container': '#FFDAD6',
+                        'dark-background': '#1C1110',
+                        'dark-on-background': '#F4DDDC',
+                        'dark-surface': '#1C1110',
+                        'dark-surface-dim': '#1C1110',
+                        'dark-surface-bright': '#443635',
+                        'dark-surface-container-lowest': '#160B0B',
+                        'dark-surface-container-low': '#241918',
+                        'dark-surface-container': '#291D1C',
+                        'dark-surface-container-high': '#342726',
+                        'dark-surface-container-highest': '#3F3131',
+                        'dark-on-surface': '#F4DDDC',
+                        'dark-surface-variant': '#584140',
+                        'dark-on-surface-variant': '#DFBFBD',
+                        'dark-outline': '#A68A88',
+                        'dark-outline-variant': '#584140',
+                        'dark-inverse-surface': '#F4DDDC',
+                        'dark-inverse-on-surface': '#3B2D2C',
+                        'dark-inverse-primary': '#A93537',
+                    },
+                    borderRadius: {
+                        'sm': '4px',
+                        'DEFAULT': '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '24px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section': '48px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Gelasio"', 'sans-serif'],
+                        'headline': ['"Gelasio"', 'sans-serif'],
+                        'title': ['"Lato"', 'sans-serif'],
+                        'body': ['"Lato"', 'sans-serif'],
+                        'label': ['"Lato"', 'sans-serif'],
+                        'mono': ['"Red Hat Mono"', 'monospace'],
+                    },
+                    fontSize: {
+                        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+                        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+                        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
+                        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+                        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+                        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+                        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+                        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '120ms',
+                        'surface-enter': '220ms',
+                        'surface-exit': '150ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                        'surface-exit': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'ease-out',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet">
+    <style>
+        .material-symbols-outlined,
+        .material-symbols-rounded,
+        .material-symbols-sharp,
+        .material-icons {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+        <!-- Contextual Detail Header -->
+        <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+            <div
+                class="max-w-5xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                    <a href="../esquema-constitucion/EsquemaConstitucion.html" data-component-id="button-secondary"
+                        data-component-type="button" data-component-variant="secondary"
+                        class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+                        <span data-design-text-token="label-lg">Volver al esquema</span>
+                    </a>
+                    <div>
+                        <p id="header-breadcrumb" class="font-label text-label-sm text-light-primary"
+                            data-design-text-token="label-sm">Título I · Capítulo II</p>
+                        <p id="header-title" class="font-headline text-title-lg text-light-on-surface"
+                            data-design-text-token="title-lg">Artículo 14 · Igualdad ante la ley</p>
+                    </div>
+                </div>
+
+                <button id="btn-jump-search" data-component-id="button-with-icon" data-component-type="button"
+                    data-component-variant="with-icon" type="button"
+                    class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+                    <span data-design-text-token="label-lg">Buscar otro artículo</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Detail Content -->
+        <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+            <!-- Article Card -->
+            <article
+                class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+                <div
+                    class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                        <span id="detail-badge"
+                            class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-mono text-mono-md tabular-nums"
+                            data-design-text-token="mono-md">Artículo 14</span>
+                        <span id="detail-range"
+                            class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary font-mono text-mono-sm tabular-nums"
+                            data-design-text-token="mono-sm">Pórtico Cap. II (Arts. 14–38)</span>
+                    </div>
+                    <span id="detail-guarantee"
+                        class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm"
+                        data-design-text-token="label-sm">Tutela: Recurso de amparo</span>
+                </div>
+
+                <div class="flex flex-col gap-gutter-md max-w-prose">
+                    <h1 id="detail-heading"
+                        class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance"
+                        data-design-text-token="display-lg">
+                        Igualdad ante la ley
+                    </h1>
+                    <p id="detail-body" class="font-body text-body-lg text-light-on-surface text-pretty"
+                        data-design-text-token="body-lg">
+                        Los españoles son iguales ante la ley, sin que pueda prevalecer discriminación alguna por razón
+                        de nacimiento, raza, sexo, religión, opinión o cualquier otra condición o circunstancia personal
+                        o social.
+                    </p>
+                </div>
+            </article>
+
+            <!-- Opositor Study Notes & Metadata Grid -->
+            <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+                <div
+                    class="md:col-span-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md h-full">
+                    <div class="flex items-center gap-gutter-sm">
+                        <span class="material-symbols-outlined text-light-primary" aria-hidden="true">school</span>
+                        <h2 class="font-headline text-headline-md text-light-on-surface"
+                            data-design-text-token="headline-md">Puntos clave para el examen</h2>
+                    </div>
+                    <ul id="detail-notes"
+                        class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+                        <li class="flex items-start gap-gutter-sm">
+                            <span class="material-symbols-outlined text-light-primary text-title-md shrink-0"
+                                aria-hidden="true">check_circle</span>
+                            <span><strong>Ubicación exacta:</strong> Abre el Capítulo II del Título I, justo antes de la
+                                Sección 1.ª (Arts. 15–29).</span>
+                        </li>
+                        <li class="flex items-start gap-gutter-sm">
+                            <span class="material-symbols-outlined text-light-primary text-title-md shrink-0"
+                                aria-hidden="true">check_circle</span>
+                            <span><strong>Máxima garantía (Art. 53.2):</strong> Cuenta con procedimiento preferente y
+                                sumario ante tribunales ordinarios y recurso de amparo ante el Tribunal
+                                Constitucional.</span>
+                        </li>
+                        <li class="flex items-start gap-gutter-sm">
+                            <span class="material-symbols-outlined text-light-primary text-title-md shrink-0"
+                                aria-hidden="true">check_circle</span>
+                            <span><strong>Reforma constitucional:</strong> Al estar fuera de la Sección 1.ª, su reforma
+                                sigue el procedimiento ordinario del Art. 167, no el agravado del Art. 168.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <aside
+                    class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+                    <div class="flex flex-col gap-gutter-md">
+                        <h2 class="font-headline text-headline-md text-light-on-surface"
+                            data-design-text-token="headline-md">Ficha técnica</h2>
+                        <dl class="flex flex-col gap-gutter-sm">
+                            <div
+                                class="flex items-center justify-between gap-gutter-sm pb-gutter-xs border-b border-light-outline-variant">
+                                <dt class="font-body text-body-md text-light-on-surface-variant">Título</dt>
+                                <dd id="meta-titulo" class="font-mono text-mono-sm text-light-on-surface tabular-nums">
+                                    Título I</dd>
+                            </div>
+                            <div
+                                class="flex items-center justify-between gap-gutter-sm pb-gutter-xs border-b border-light-outline-variant">
+                                <dt class="font-body text-body-md text-light-on-surface-variant">Capítulo</dt>
+                                <dd id="meta-capitulo"
+                                    class="font-mono text-mono-sm text-light-on-surface tabular-nums">Capítulo II</dd>
+                            </div>
+                            <div
+                                class="flex items-center justify-between gap-gutter-sm pb-gutter-xs border-b border-light-outline-variant">
+                                <dt class="font-body text-body-md text-light-on-surface-variant">Posición</dt>
+                                <dd id="meta-posicion"
+                                    class="font-mono text-mono-sm text-light-on-surface tabular-nums">14 de 169</dd>
+                            </div>
+                            <div class="flex items-center justify-between gap-gutter-sm">
+                                <dt class="font-body text-body-md text-light-on-surface-variant">Suspensión (Art. 55)
+                                </dt>
+                                <dd id="meta-suspension" class="font-mono text-mono-sm text-light-on-surface">No
+                                    suspendible</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </aside>
+            </section>
+
+            <!-- Sequential Article Navigation -->
+            <nav aria-label="Navegación entre artículos"
+                class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+                <button id="btn-prev" data-component-id="button-secondary" data-component-type="button"
+                    data-component-variant="secondary" type="button"
+                    class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+                    <span id="prev-label" data-design-text-token="label-lg">Artículo 13</span>
+                </button>
+
+                <span id="nav-counter" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums"
+                    data-design-text-token="mono-md">14 / 169</span>
+
+                <button id="btn-next" data-component-id="button-primary" data-component-type="button"
+                    data-component-variant="primary" type="button"
+                    class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
+                    <span id="next-label" data-design-text-token="label-lg">Artículo 15</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </button>
+            </nav>
+        </main>
+
+        <!-- Footer -->
+        <footer class="border-t border-light-outline-variant bg-light-surface-container-lowest">
+            <div
+                class="max-w-5xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                    Constitución Española de 1978 · Texto consolidado para estudio
+                </p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+                    Atajo en carrusel: ← Anterior · → Siguiente · Esc Cerrar
+                </p>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        (function () {
+            const db = {
+                13: {
+                    breadcrumb: 'Título I · Capítulo I',
+                    heading: 'Derechos de los extranjeros',
+                    range: 'Arts. 11–13',
+                    guarantee: 'Tratados y ley',
+                    titulo: 'Título I',
+                    capitulo: 'Capítulo I',
+                    suspension: 'No suspendible',
+                    body: '1. Los extranjeros gozarán en España de las libertades públicas que garantiza el presente Título en los términos que establezcan los tratados y la ley.'
+                },
+                14: {
+                    breadcrumb: 'Título I · Capítulo II',
+                    heading: 'Igualdad ante la ley',
+                    range: 'Pórtico Cap. II (Arts. 14–38)',
+                    guarantee: 'Tutela: Recurso de amparo',
+                    titulo: 'Título I',
+                    capitulo: 'Capítulo II',
+                    suspension: 'No suspendible',
+                    body: 'Los españoles son iguales ante la ley, sin que pueda prevalecer discriminación alguna por razón de nacimiento, raza, sexo, religión, opinión o cualquier otra condición o circunstancia personal o social.'
+                },
+                15: {
+                    breadcrumb: 'Título I · Capítulo II · Sección 1.ª',
+                    heading: 'Derecho a la vida e integridad',
+                    range: 'Sección 1.ª (Arts. 15–29)',
+                    guarantee: 'Tutela: Amparo + Reforma agravada',
+                    titulo: 'Título I',
+                    capitulo: 'Capítulo II · Sec. 1.ª',
+                    suspension: 'No suspendible',
+                    body: 'Todos tienen derecho a la vida y a la integridad física y moral, sin que, en ningún caso, puedan ser sometidos a tortura ni a penas o tratos inhumanos o degradantes. Queda abolida la pena de muerte, salvo lo que puedan disponer las leyes penales militares para tiempos de guerra.'
+                }
+            };
+
+            let current = 14;
+            function render(num) {
+                current = Math.max(1, Math.min(169, num));
+                const item = db[current] || {
+                    breadcrumb: 'Constitución Española de 1978',
+                    heading: 'Artículo ' + current,
+                    range: 'Art. ' + current,
+                    guarantee: 'Texto constitucional',
+                    titulo: 'CE 1978',
+                    capitulo: '—',
+                    suspension: 'Consultar Art. 55',
+                    body: 'Texto íntegro del artículo ' + current + ' de la Constitución Española de 1978.'
+                };
+                document.getElementById('header-breadcrumb').textContent = item.breadcrumb;
+                document.getElementById('header-title').textContent = 'Artículo ' + current + ' · ' + item.heading;
+                document.getElementById('detail-badge').textContent = 'Artículo ' + current;
+                document.getElementById('detail-range').textContent = item.range;
+                document.getElementById('detail-guarantee').textContent = item.guarantee;
+                document.getElementById('detail-heading').textContent = item.heading;
+                document.getElementById('detail-body').textContent = item.body;
+                document.getElementById('meta-titulo').textContent = item.titulo;
+                document.getElementById('meta-capitulo').textContent = item.capitulo;
+                document.getElementById('meta-posicion').textContent = current + ' de 169';
+                document.getElementById('meta-suspension').textContent = item.suspension;
+                document.getElementById('nav-counter').textContent = current + ' / 169';
+                document.getElementById('prev-label').textContent = 'Artículo ' + (current > 1 ? current - 1 : 169);
+                document.getElementById('next-label').textContent = 'Artículo ' + (current < 169 ? current + 1 : 1);
+            }
+
+            document.getElementById('btn-prev').addEventListener('click', function () {
+                render(current > 1 ? current - 1 : 169);
+            });
+            document.getElementById('btn-next').addEventListener('click', function () {
+                render(current < 169 ? current + 1 : 1);
+            });
+        })();
+    </script>
+
+
+</body>
+
+</html>

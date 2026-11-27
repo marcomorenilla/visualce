@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscador y Carrusel de Artículos — Constitución Española 1978</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'light-primary': '#6B0210',
+                        'light-on-primary': '#FFFFFF',
+                        'light-primary-container': '#8B1E24',
+                        'light-on-primary-container': '#FF9D99',
+                        'light-secondary': '#455F87',
+                        'light-on-secondary': '#FFFFFF',
+                        'light-secondary-container': '#B5D0FD',
+                        'light-on-secondary-container': '#3E5980',
+                        'light-tertiary': '#472D00',
+                        'light-on-tertiary': '#FFFFFF',
+                        'light-tertiary-container': '#654100',
+                        'light-on-tertiary-container': '#ECAB4A',
+                        'light-error': '#BA1A1A',
+                        'light-on-error': '#FFFFFF',
+                        'light-error-container': '#FFDAD6',
+                        'light-on-error-container': '#93000A',
+                        'light-background': '#FFF8F7',
+                        'light-on-background': '#241918',
+                        'light-surface': '#FFF8F7',
+                        'light-surface-dim': '#EBD5D3',
+                        'light-surface-bright': '#FFF8F7',
+                        'light-surface-container-lowest': '#FFFFFF',
+                        'light-surface-container-low': '#FFF0EF',
+                        'light-surface-container': '#FFE9E7',
+                        'light-surface-container-high': '#FAE3E1',
+                        'light-surface-container-highest': '#F4DDDC',
+                        'light-on-surface': '#241918',
+                        'light-surface-variant': '#FCDBD9',
+                        'light-on-surface-variant': '#584140',
+                        'light-outline': '#8B716F',
+                        'light-outline-variant': '#DFBFBD',
+                        'light-inverse-surface': '#3B2D2C',
+                        'light-inverse-on-surface': '#FFEDEB',
+                        'light-inverse-primary': '#FFB3B0',
+                        'dark-primary': '#FFB3B0',
+                        'dark-on-primary': '#68000F',
+                        'dark-primary-container': '#8B1E24',
+                        'dark-on-primary-container': '#FF9D99',
+                        'dark-secondary': '#ADC8F5',
+                        'dark-on-secondary': '#133155',
+                        'dark-secondary-container': '#2F4A70',
+                        'dark-on-secondary-container': '#9FBAE6',
+                        'dark-tertiary': '#FDBA57',
+                        'dark-on-tertiary': '#452B00',
+                        'dark-tertiary-container': '#654100',
+                        'dark-on-tertiary-container': '#ECAB4A',
+                        'dark-error': '#FFB4AB',
+                        'dark-on-error': '#690005',
+                        'dark-error-container': '#93000A',
+                        'dark-on-error-container': '#FFDAD6',
+                        'dark-background': '#1C1110',
+                        'dark-on-background': '#F4DDDC',
+                        'dark-surface': '#1C1110',
+                        'dark-surface-dim': '#1C1110',
+                        'dark-surface-bright': '#443635',
+                        'dark-surface-container-lowest': '#160B0B',
+                        'dark-surface-container-low': '#241918',
+                        'dark-surface-container': '#291D1C',
+                        'dark-surface-container-high': '#342726',
+                        'dark-surface-container-highest': '#3F3131',
+                        'dark-on-surface': '#F4DDDC',
+                        'dark-surface-variant': '#584140',
+                        'dark-on-surface-variant': '#DFBFBD',
+                        'dark-outline': '#A68A88',
+                        'dark-outline-variant': '#584140',
+                        'dark-inverse-surface': '#F4DDDC',
+                        'dark-inverse-on-surface': '#3B2D2C',
+                        'dark-inverse-primary': '#A93537',
+                    },
+                    borderRadius: {
+                        'sm': '4px',
+                        'DEFAULT': '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '24px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section': '48px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Gelasio"', 'sans-serif'],
+                        'headline': ['"Gelasio"', 'sans-serif'],
+                        'title': ['"Lato"', 'sans-serif'],
+                        'body': ['"Lato"', 'sans-serif'],
+                        'label': ['"Lato"', 'sans-serif'],
+                        'mono': ['"Red Hat Mono"', 'monospace'],
+                    },
+                    fontSize: {
+                        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+                        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+                        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
+                        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+                        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+                        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+                        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+                        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '120ms',
+                        'surface-enter': '220ms',
+                        'surface-exit': '150ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                        'surface-exit': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'ease-out',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet">
+    <style>
+        .material-symbols-outlined,
+        .material-symbols-rounded,
+        .material-symbols-sharp,
+        .material-icons {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <div class="relative min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+        <!-- Background App Shell (behind active dialog scrim) -->
+        <header class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+            <div class="max-w-5xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                    <div
+                        class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">balance</span>
+                    </div>
+                    <div>
+                        <p class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+                            Carta 78</p>
+                        <p class="font-body text-body-md text-light-on-surface-variant"
+                            data-design-text-token="body-md">Constitución Española · Guía para opositores</p>
+                    </div>
+                </div>
+                <span
+                    class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary font-mono text-mono-sm tabular-nums">169
+                    artículos · 11 títulos</span>
+            </div>
+        </header>
+
+        <main
+            class="flex-1 max-w-5xl w-full mx-auto px-gutter-lg py-gutter-xl pointer-events-none select-none flex flex-col gap-gutter-md">
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-xl">
+                <p class="font-headline text-headline-lg text-light-on-surface">Estructura de la Constitución Española
+                </p>
+            </div>
+            <div
+                class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center gap-gutter-md">
+                <span
+                    class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary font-mono text-mono-sm">Arts.
+                    1–9</span>
+                <span class="font-title text-title-md text-light-on-surface">Título Preliminar</span>
+            </div>
+            <div
+                class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center gap-gutter-md">
+                <span
+                    class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary font-mono text-mono-sm">Arts.
+                    10–55</span>
+                <span class="font-title text-title-md text-light-on-surface">Título I. De los derechos y deberes
+                    fundamentales</span>
+            </div>
+        </main>
+
+        <!-- Scrim + Open Search Carousel Dialog -->
+        <div
+            class="fixed inset-0 z-30 bg-light-surface-dim/75 flex items-center justify-center p-gutter-md md:p-gutter-xl">
+            <section role="dialog" aria-modal="true" data-component-id="modal-standard" data-component-type="modal"
+                data-component-variant="standard" aria-labelledby="dialog-carousel-title"
+                aria-describedby="dialog-carousel-desc"
+                class="rounded-xl bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col">
+                <!-- Dialog Header with Embedded Article Number Jump -->
+                <header
+                    class="flex flex-col gap-gutter-md px-gutter-lg py-gutter-md border-b border-light-outline-variant bg-light-surface-container-low">
+                    <div class="flex items-start justify-between gap-gutter-md">
+                        <div>
+                            <p id="dialog-carousel-desc" class="font-label text-label-sm text-light-primary"
+                                data-design-text-token="label-sm">
+                                Título I · Capítulo II · Pórtico
+                            </p>
+                            <h1 id="dialog-carousel-title" class="font-headline text-headline-md text-light-on-surface"
+                                data-design-text-token="headline-md">
+                                Buscador de artículos
+                            </h1>
+                        </div>
+                        <button data-component-id="button-icon" data-component-type="button"
+                            data-component-variant="icon" type="button" aria-label="Cerrar diálogo"
+                            class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+                        </button>
+                    </div>
+
+                    <!-- Searchbar inside dialog to jump to any article number -->
+                    <form id="modal-jump-form" data-component-id="searchbar-standard" data-component-type="searchbar"
+                        data-component-variant="standard" role="search"
+                        class="flex items-center w-full gap-gutter-sm p-gutter-xs pl-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant focus-within:border-light-primary">
+                        <span class="material-symbols-outlined text-light-on-surface-variant shrink-0"
+                            aria-hidden="true">search</span>
+                        <input id="modal-article-input" type="number" min="1" max="169" value="14"
+                            aria-label="Número de artículo" placeholder="Ir al artículo (1–169)..."
+                            class="w-full bg-transparent border-none focus:ring-0 font-mono text-mono-md text-light-on-surface placeholder:text-light-outline">
+                        <button type="submit" aria-label="Ir al artículo"
+                            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shrink-0 hover:bg-light-primary-container">
+                            <span data-design-text-token="label-lg">Ir</span>
+                        </button>
+                    </form>
+                </header>
+
+                <!-- Carousel Body -->
+                <div class="p-gutter-lg flex flex-col gap-gutter-lg">
+                    <section aria-label="Carrusel de artículos" aria-roledescription="carousel"
+                        data-component-id="carousel-default" data-component-type="carousel"
+                        data-component-variant="default" class="flex flex-col gap-gutter-lg">
+                        <!-- Active Slide -->
+                        <div aria-live="polite"
+                            class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+                            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                                <div class="flex items-center gap-gutter-sm">
+                                    <span id="slide-badge"
+                                        class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-mono text-mono-sm tabular-nums"
+                                        data-design-text-token="mono-sm">Artículo 14</span>
+                                    <span id="slide-position"
+                                        class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums"
+                                        data-design-text-token="mono-sm">14 de 169</span>
+                                </div>
+                                <span
+                                    class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm"
+                                    data-design-text-token="label-sm">Recurso de amparo</span>
+                            </div>
+
+                            <h2 id="slide-title" class="font-headline text-headline-md text-light-on-surface"
+                                data-design-text-token="headline-md">
+                                Igualdad ante la ley
+                            </h2>
+
+                            <p id="slide-text"
+                                class="font-body text-body-lg text-light-on-surface text-pretty max-w-prose"
+                                data-design-text-token="body-lg">
+                                Los españoles son iguales ante la ley, sin que pueda prevalecer discriminación alguna
+                                por razón de nacimiento, raza, sexo, religión, opinión o cualquier otra condición o
+                                circunstancia personal o social.
+                            </p>
+                        </div>
+
+                        <!-- Carousel Navigation Controls -->
+                        <div class="flex items-center justify-between gap-gutter-md">
+                            <button id="carousel-prev" type="button" aria-label="Artículo anterior"
+                                class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                                <span class="material-symbols-outlined text-title-md"
+                                    aria-hidden="true">arrow_back</span>
+                                <span data-design-text-token="label-lg">Art. 13</span>
+                            </button>
+
+                            <!-- Progress Indicator Dots -->
+                            <div role="group" aria-label="Progreso del carrusel"
+                                class="flex items-center gap-gutter-xs">
+                                <span class="w-2 h-2 rounded-full bg-light-outline-variant"></span>
+                                <span class="w-2 h-2 rounded-full bg-light-outline-variant"></span>
+                                <span class="w-6 h-2 rounded-full bg-light-primary" aria-current="true"></span>
+                                <span class="w-2 h-2 rounded-full bg-light-outline-variant"></span>
+                                <span class="w-2 h-2 rounded-full bg-light-outline-variant"></span>
+                            </div>
+
+                            <button id="carousel-next" type="button" aria-label="Siguiente artículo"
+                                class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                                <span data-design-text-token="label-lg">Art. 15</span>
+                                <span class="material-symbols-outlined text-title-md"
+                                    aria-hidden="true">arrow_forward</span>
+                            </button>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Dialog Footer -->
+                <footer
+                    class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md border-t border-light-outline-variant bg-light-surface-container-low">
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant"
+                        data-design-text-token="mono-sm">Usa ← y → para navegar</span>
+                    <div class="flex items-center gap-gutter-sm">
+                        <button type="button"
+                            class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container">
+                            <span data-design-text-token="label-lg">Cerrar</span>
+                        </button>
+                        <button type="button"
+                            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-secondary text-light-on-secondary font-label text-label-lg hover:opacity-90">
+                            <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_tree</span>
+                            <span data-design-text-token="label-lg">Ver en esquema</span>
+                        </button>
+                    </div>
+                </footer>
+            </section>
+        </div>
+
+    </div>
+
+    <script>
+        (function () {
+            const articles = {
+                13: { breadcrumb: 'Título I · Capítulo I · De los españoles y los extranjeros', title: 'Derechos de los extranjeros', text: '1. Los extranjeros gozarán en España de las libertades públicas que garantiza el presente Título en los términos que establezcan los tratados y la ley.' },
+                14: { breadcrumb: 'Título I · Capítulo II · Pórtico', title: 'Igualdad ante la ley', text: 'Los españoles son iguales ante la ley, sin que pueda prevalecer discriminación alguna por razón de nacimiento, raza, sexo, religión, opinión o cualquier otra condición o circunstancia personal o social.' },
+                15: { breadcrumb: 'Título I · Capítulo II · Sección 1.ª', title: 'Derecho a la vida e integridad', text: 'Todos tienen derecho a la vida y a la integridad física y moral, sin que, en ningún caso, puedan ser sometidos a tortura ni a penas o tratos inhumanos o degradantes.' }
+            };
+            let current = 14;
+            const badge = document.getElementById('slide-badge');
+            const pos = document.getElementById('slide-position');
+            const title = document.getElementById('slide-title');
+            const text = document.getElementById('slide-text');
+            const desc = document.getElementById('dialog-carousel-desc');
+            const prevBtn = document.getElementById('carousel-prev');
+            const nextBtn = document.getElementById('carousel-next');
+            const input = document.getElementById('modal-article-input');
+
+            function update(num) {
+                current = Math.max(1, Math.min(169, Number(num) || 14));
+                const item = articles[current] || {
+                    breadcrumb: 'Constitución Española de 1978',
+                    title: 'Artículo ' + current,
+                    text: 'Texto íntegro del artículo ' + current + ' de la Constitución Española de 1978.'
+                };
+                desc.textContent = item.breadcrumb;
+                badge.textContent = 'Artículo ' + current;
+                pos.textContent = current + ' de 169';
+                title.textContent = item.title;
+                text.textContent = item.text;
+                input.value = current;
+                prevBtn.querySelector('span[data-design-text-token]').textContent = 'Art. ' + (current > 1 ? current - 1 : 169);
+                nextBtn.querySelector('span[data-design-text-token]').textContent = 'Art. ' + (current < 169 ? current + 1 : 1);
+            }
+
+            prevBtn.addEventListener('click', function () { update(current > 1 ? current - 1 : 169); });
+            nextBtn.addEventListener('click', function () { update(current < 169 ? current + 1 : 1); });
+            document.getElementById('modal-jump-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+                update(input.value);
+            });
+        })();
+    </script>
+
+
+</body>
+
+</html>

@@ -32,8 +32,17 @@ Aplicación web para estudiar la Constitución Española de 1978 con contenido e
 - Componentes pequeños y con responsabilidad única.
 - Accesibilidad (a11y) obligatoria en elementos interactivos: atributos `aria-expanded`, `aria-controls` en colapsables y navegación por teclado en carruseles y exámenes.
 - No introduzcas dependencias externas pesadas si se puede resolver de forma nativa o ligera.
+- Utiliza etiquetas semánticas evitando anidar divs.
+- Aplica modularidad en la estructura del código.
+- Los componentes deben ser facilmente mantenibles y desacoplados entre sí.
 
 # Supabase y Seguridad
 
 - Usa exclusivamente variables de entorno públicas (`PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`) en código cliente.
 - Asume Row Level Security (RLS) activo en todas las tablas de progreso/exámenes de usuario.
+- No almacenes credenciales ni información sensible en el código cliente.
+- No envíes información sensible a través de llamadas a APIs públicas.
+
+# Referencias de Diseño
+
+- Las maquetas y código exportado desde Stitch están en `design`. Úsalos como referencia visual y de layout, adaptándolos a componentes `.astro` y `.tsx` limpios según las convenciones del proyecto (no copies estilos innecesarios o código basura tal cual).

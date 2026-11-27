@@ -1,46 +1,34 @@
-# Astro Starter Kit: Basics
+# VisualCE
+
+Aplicación para consultar y estudiar la Constitución Española de 1978, con búsqueda por número y un esquema desplegable por títulos, capítulos, secciones y artículos.
+
+## Desarrollo
+
+Requisitos: Node.js `>=22.23.4` y pnpm.
 
 ```sh
-pnpm create astro@latest -- --template basics
+pnpm install
+pnpm dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Supabase
 
-## 🚀 Project Structure
+La aplicación lee los 169 artículos de `public.articles` al iniciar y los mantiene en memoria mientras se navega. Configura las credenciales públicas del proyecto en `.env`:
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+```sh
+PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
+PUBLIC_SUPABASE_ANON_KEY=<publishable-or-anon-key>
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+El cliente solo hace consultas de lectura, sujetas a RLS. No uses una clave `service_role` en el navegador. El esquema y los datos de referencia están en [db/db.sql](./db/db.sql); el frontend no ejecuta ese script.
 
-## 🧞 Commands
+El script activa RLS, crea la política de lectura pública y concede `SELECT` a `anon`. Asegúrate también de que `public.articles` esté expuesta en la configuración de Data API de Supabase; los GRANT y las políticas RLS son controles separados. Si falta acceso, la app informa del error y no muestra datos de ejemplo.
 
-All commands are run from the root of the project, from a terminal:
+Si la configuración falta o la consulta no devuelve exactamente los artículos 1–169, la aplicación mostrará un error y permitirá reintentar.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
+## Producción
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+```sh
+pnpm build
+pnpm preview
+```

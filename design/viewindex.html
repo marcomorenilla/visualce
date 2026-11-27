@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esquema de Estudio — Constitución Española 1978</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'light-primary': '#6B0210',
+                        'light-on-primary': '#FFFFFF',
+                        'light-primary-container': '#8B1E24',
+                        'light-on-primary-container': '#FF9D99',
+                        'light-secondary': '#455F87',
+                        'light-on-secondary': '#FFFFFF',
+                        'light-secondary-container': '#B5D0FD',
+                        'light-on-secondary-container': '#3E5980',
+                        'light-tertiary': '#472D00',
+                        'light-on-tertiary': '#FFFFFF',
+                        'light-tertiary-container': '#654100',
+                        'light-on-tertiary-container': '#ECAB4A',
+                        'light-error': '#BA1A1A',
+                        'light-on-error': '#FFFFFF',
+                        'light-error-container': '#FFDAD6',
+                        'light-on-error-container': '#93000A',
+                        'light-background': '#FFF8F7',
+                        'light-on-background': '#241918',
+                        'light-surface': '#FFF8F7',
+                        'light-surface-dim': '#EBD5D3',
+                        'light-surface-bright': '#FFF8F7',
+                        'light-surface-container-lowest': '#FFFFFF',
+                        'light-surface-container-low': '#FFF0EF',
+                        'light-surface-container': '#FFE9E7',
+                        'light-surface-container-high': '#FAE3E1',
+                        'light-surface-container-highest': '#F4DDDC',
+                        'light-on-surface': '#241918',
+                        'light-surface-variant': '#FCDBD9',
+                        'light-on-surface-variant': '#584140',
+                        'light-outline': '#8B716F',
+                        'light-outline-variant': '#DFBFBD',
+                        'light-inverse-surface': '#3B2D2C',
+                        'light-inverse-on-surface': '#FFEDEB',
+                        'light-inverse-primary': '#FFB3B0',
+                        'dark-primary': '#FFB3B0',
+                        'dark-on-primary': '#68000F',
+                        'dark-primary-container': '#8B1E24',
+                        'dark-on-primary-container': '#FF9D99',
+                        'dark-secondary': '#ADC8F5',
+                        'dark-on-secondary': '#133155',
+                        'dark-secondary-container': '#2F4A70',
+                        'dark-on-secondary-container': '#9FBAE6',
+                        'dark-tertiary': '#FDBA57',
+                        'dark-on-tertiary': '#452B00',
+                        'dark-tertiary-container': '#654100',
+                        'dark-on-tertiary-container': '#ECAB4A',
+                        'dark-error': '#FFB4AB',
+                        'dark-on-error': '#690005',
+                        'dark-error-container': '#93000A',
+                        'dark-on-error-container': '#FFDAD6',
+                        'dark-background': '#1C1110',
+                        'dark-on-background': '#F4DDDC',
+                        'dark-surface': '#1C1110',
+                        'dark-surface-dim': '#1C1110',
+                        'dark-surface-bright': '#443635',
+                        'dark-surface-container-lowest': '#160B0B',
+                        'dark-surface-container-low': '#241918',
+                        'dark-surface-container': '#291D1C',
+                        'dark-surface-container-high': '#342726',
+                        'dark-surface-container-highest': '#3F3131',
+                        'dark-on-surface': '#F4DDDC',
+                        'dark-surface-variant': '#584140',
+                        'dark-on-surface-variant': '#DFBFBD',
+                        'dark-outline': '#A68A88',
+                        'dark-outline-variant': '#584140',
+                        'dark-inverse-surface': '#F4DDDC',
+                        'dark-inverse-on-surface': '#3B2D2C',
+                        'dark-inverse-primary': '#A93537',
+                    },
+                    borderRadius: {
+                        'sm': '4px',
+                        'DEFAULT': '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '24px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section': '48px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Gelasio"', 'sans-serif'],
+                        'headline': ['"Gelasio"', 'sans-serif'],
+                        'title': ['"Lato"', 'sans-serif'],
+                        'body': ['"Lato"', 'sans-serif'],
+                        'label': ['"Lato"', 'sans-serif'],
+                        'mono': ['"Red Hat Mono"', 'monospace'],
+                    },
+                    fontSize: {
+                        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+                        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+                        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
+                        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+                        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+                        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+                        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+                        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '120ms',
+                        'surface-enter': '220ms',
+                        'surface-exit': '150ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                        'surface-exit': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'ease-out',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet">
+    <style>
+        .material-symbols-outlined,
+        .material-symbols-rounded,
+        .material-symbols-sharp,
+        .material-icons {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        dialog::backdrop {
+            background: rgba(36, 25, 24, 0.55);
+        }
+    </style>
+</head>
+
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+        <!-- Header -->
+        <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+            <div
+                class="max-w-5xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                    <div
+                        class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">balance</span>
+                    </div>
+                    <div>
+                        <p class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+                            Carta 78</p>
+                        <p class="font-body text-body-md text-light-on-surface-variant"
+                            data-design-text-token="body-md">Constitución Española · Guía para opositores</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-gutter-sm">
+                    <span
+                        class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary font-mono text-mono-sm tabular-nums"
+                        data-design-text-token="mono-sm">169 artículos · 11 títulos</span>
+                    <button id="btn-open-quick-search" data-component-id="button-with-icon" data-component-type="button"
+                        data-component-variant="with-icon" type="button"
+                        class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+                        <span data-design-text-token="label-lg">Buscar artículo</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+            <!-- Hero & Search Section -->
+            <section
+                class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-sm max-w-prose">
+                    <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance"
+                        data-design-text-token="display-lg">
+                        Estructura de la Constitución Española
+                    </h1>
+                    <p class="font-body text-body-lg text-light-on-surface-variant text-pretty"
+                        data-design-text-token="body-lg">
+                        Explora cada Título, Capítulo y Sección con su rango exacto de artículos, o salta directamente a
+                        cualquier artículo en el carrusel de lectura.
+                    </p>
+                </div>
+
+                <div class="flex flex-col gap-gutter-md">
+                    <!-- COMPONENT: searchbar-standard -->
+                    <form id="article-search-form" data-component-id="searchbar-standard"
+                        data-component-type="searchbar" data-component-variant="standard" role="search"
+                        class="flex items-center w-full max-w-2xl gap-gutter-sm p-gutter-xs pl-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant focus-within:border-light-primary focus-within:ring-2 focus-within:ring-light-primary/20">
+                        <span class="material-symbols-outlined text-light-on-surface-variant shrink-0"
+                            aria-hidden="true">search</span>
+                        <input id="article-number-input" type="number" min="1" max="169"
+                            aria-label="Buscar artículo por número"
+                            placeholder="Escribe un número de artículo (1–169), ej. 14..."
+                            class="w-full bg-transparent border-none focus:ring-0 font-body text-body-md text-light-on-surface placeholder:text-light-outline">
+                        <button type="submit" aria-label="Abrir artículo en carrusel"
+                            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shrink-0 transition-colors duration-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                            <span data-design-text-token="label-lg">Ir al artículo</span>
+                        </button>
+                    </form>
+
+                    <!-- Quick access chips for key exam articles -->
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                        <span class="font-label text-label-sm text-light-on-surface-variant"
+                            data-design-text-token="label-sm">Frecuentes en examen:</span>
+                        <button type="button" data-jump-article="1"
+                            class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">Art.
+                            1 · Valores</button>
+                        <button type="button" data-jump-article="14"
+                            class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">Art.
+                            14 · Igualdad</button>
+                        <button type="button" data-jump-article="53"
+                            class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">Art.
+                            53 · Garantías</button>
+                        <button type="button" data-jump-article="117"
+                            class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">Art.
+                            117 · Poder Judicial</button>
+                        <button type="button" data-jump-article="155"
+                            class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">Art.
+                            155 · Coerción estatal</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Outline Controls -->
+            <section class="flex flex-col gap-gutter-md">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+                    <div>
+                        <h2 class="font-headline text-headline-md text-light-on-surface"
+                            data-design-text-token="headline-md">Esquema por Títulos, Capítulos y Secciones</h2>
+                        <p class="font-body text-body-md text-light-on-surface-variant"
+                            data-design-text-token="body-md">Despliega cada nivel para memorizar los bloques y sus
+                            artículos inicial y final.</p>
+                    </div>
+                    <div class="flex items-center gap-gutter-sm">
+                        <button id="btn-expand-all" data-component-id="button-secondary" data-component-type="button"
+                            data-component-variant="secondary" type="button"
+                            class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low">
+                            <span class="material-symbols-outlined text-title-md" aria-hidden="true">unfold_more</span>
+                            <span data-design-text-token="label-lg">Expandir todo</span>
+                        </button>
+                        <button id="btn-collapse-all" data-component-id="button-secondary" data-component-type="button"
+                            data-component-variant="secondary" type="button"
+                            class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low">
+                            <span class="material-symbols-outlined text-title-md" aria-hidden="true">unfold_less</span>
+                            <span data-design-text-token="label-lg">Contraer todo</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hierarchical Accordions -->
+                <div id="constitution-outline" data-component-id="accordion-group" data-component-type="accordion"
+                    data-component-variant="group" class="flex flex-col gap-gutter-sm">
+                    <!-- Título Preliminar -->
+                    <details open data-title-id="preliminar"
+                        class="group rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+                        <summary
+                            class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md cursor-pointer list-none hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                            <div class="flex flex-wrap items-center gap-gutter-md min-w-0">
+                                <span
+                                    class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary font-mono text-mono-sm tabular-nums shrink-0"
+                                    data-design-text-token="mono-sm">Arts. 1–9</span>
+                                <span class="font-title text-title-md text-light-on-surface"
+                                    data-design-text-token="title-md">Título Preliminar</span>
+                            </div>
+                            <span
+                                class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0"
+                                aria-hidden="true">expand_more</span>
+                        </summary>
+                        <div
+                            class="px-gutter-lg py-gutter-md border-t border-light-outline-variant bg-light-surface-container-low flex flex-wrap items-center justify-between gap-gutter-md">
+                            <p class="font-body text-body-md text-light-on-surface-variant max-w-prose"
+                                data-design-text-token="body-md">
+                                Sin capítulos ni secciones. Define el Estado social y democrático de Derecho, soberanía
+                                nacional, monarquía parlamentaria, lenguas, bandera y capital.
+                            </p>
+                            <button type="button" data-jump-article="1"
+                                class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-surface-container">
+                                <span>Leer desde Art. 1</span>
+                                <span class="material-symbols-outlined text-body-md"
+                                    aria-hidden="true">arrow_forward</span>
+                            </button>
+                        </div>
+                    </details>
+
+                    <!-- Título I (Expanded to showcase nested Capítulos & Secciones) -->
+                    <details open data-title-id="titulo-1"
+                        class="group rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+                        <summary
+                            class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md cursor-pointer list-none hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                            <div class="flex flex-wrap items-center gap-gutter-md min-w-0">
+                                <span
+                                    class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary font-mono text-mono-sm tabular-nums shrink-0"
+                                    data-design-text-token="mono-sm">Arts. 10–55</span>
+                                <span class="font-title text-title-md text-light-on-surface"
+                                    data-design-text-token="title-md">Título I. De los derechos y deberes
+                                    fundamentales</span>
+                            </div>
+                            <span
+                                class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0"
+                                aria-hidden="true">expand_more</span>
+                        </summary>
+                        <div
+                            class="p-gutter-md border-t border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-sm">
+                            <!-- Pórtico Art. 10 -->
+                            <div
+                                class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant">
+                                <div class="flex items-center gap-gutter-md">
+                                    <span
+                                        class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums"
+                                        data-design-text-token="mono-sm">Art. 10</span>
+                                    <span class="font-body text-body-md text-light-on-surface"
+                                        data-design-text-token="body-md">Pórtico: Dignidad de la persona e
+                                        interpretación conforme a tratados internacionales</span>
+                                </div>
+                                <button type="button" data-jump-article="10"
+                                    class="font-label text-label-sm text-light-primary hover:underline">Abrir Art.
+                                    10</button>
+                            </div>
+
+                            <!-- Capítulo I -->
+                            <details
+                                class="group/cap rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+                                <summary
+                                    class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm cursor-pointer list-none hover:bg-light-surface-container-low">
+                                    <div class="flex flex-wrap items-center gap-gutter-md">
+                                        <span
+                                            class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums"
+                                            data-design-text-token="mono-sm">Arts. 11–13</span>
+                                        <span class="font-label text-label-lg text-light-on-surface"
+                                            data-design-text-token="label-lg">Capítulo I. De los españoles y los
+                                            extranjeros</span>
+                                    </div>
+                                    <span
+                                        class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-state-change group-open/cap:rotate-180"
+                                        aria-hidden="true">expand_more</span>
+                                </summary>
+                                <div
+                                    class="px-gutter-md py-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+                                    <span class="font-body text-body-md text-light-on-surface-variant"
+                                        data-design-text-token="body-md">Nacionalidad española, mayoría de edad (18
+                                        años) y derechos de extranjeros.</span>
+                                    <button type="button" data-jump-article="11"
+                                        class="font-label text-label-sm text-light-primary hover:underline shrink-0">Abrir
+                                        Art. 11</button>
+                                </div>
+                            </details>
+
+                            <!-- Capítulo II with Secciones -->
+                            <details open
+                                class="group/cap rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+                                <summary
+                                    class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm cursor-pointer list-none hover:bg-light-surface-container-low">
+                                    <div class="flex flex-wrap items-center gap-gutter-md">
+                                        <span
+                                            class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums"
+                                            data-design-text-token="mono-sm">Arts. 14–38</span>
+                                        <span class="font-label text-label-lg text-light-on-surface"
+                                            data-design-text-token="label-lg">Capítulo II. Derechos y libertades</span>
+                                    </div>
+                                    <span
+                                        class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-state-change group-open/cap:rotate-180"
+                                        aria-hidden="true">expand_more</span>
+                                </summary>
+                                <div
+                                    class="p-gutter-sm border-t border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-xs">
+                                    <div
+                                        class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest">
+                                        <div class="flex items-center gap-gutter-sm">
+                                            <span class="font-mono text-mono-sm text-light-primary tabular-nums">Art.
+                                                14</span>
+                                            <span class="font-body text-body-md text-light-on-surface">Igualdad ante la
+                                                ley (pórtico del Capítulo II)</span>
+                                        </div>
+                                        <button type="button" data-jump-article="14"
+                                            class="font-label text-label-sm text-light-primary hover:underline">Abrir
+                                            Art. 14</button>
+                                    </div>
+                                    <div
+                                        class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest">
+                                        <div class="flex items-center gap-gutter-sm">
+                                            <span
+                                                class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-tertiary font-mono text-mono-sm tabular-nums">Arts.
+                                                15–29</span>
+                                            <span class="font-body text-body-md text-light-on-surface">Sección 1.ª De
+                                                los derechos fundamentales y de las libertades públicas</span>
+                                        </div>
+                                        <button type="button" data-jump-article="15"
+                                            class="font-label text-label-sm text-light-primary hover:underline shrink-0">Abrir
+                                            Art. 15</button>
+                                    </div>
+                                    <div
+                                        class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest">
+                                        <div class="flex items-center gap-gutter-sm">
+                                            <span
+                                                class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-tertiary font-mono text-mono-sm tabular-nums">Arts.
+                                                30–38</span>
+                                            <span class="font-body text-body-md text-light-on-surface">Sección 2.ª De
+                                                los derechos y deberes de los ciudadanos</span>
+                                        </div>
+                                        <button type="button" data-jump-article="30"
+                                            class="font-label text-label-sm text-light-primary hover:underline shrink-0">Abrir
+                                            Art. 30</button>
+                                    </div>
+                                </div>
+                            </details>
+
+                            <!-- Capítulo III -->
+                            <details
+                                class="group/cap rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+                                <summary
+                                    class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm cursor-pointer list-none hover:bg-light-surface-container-low">
+                                    <div class="flex flex-wrap items-center gap-gutter-md">
+                                        <span
+                                            class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums"
+                                            data-design-text-token="mono-sm">Arts. 39–52</span>
+                                        <span class="font-label text-label-lg text-light-on-surface"
+                                            data-design-text-token="label-lg">Capítulo III. De los principios rectores
+                                            de la política social y económica</span>
+                                    </div>
+                                    <span
+                                        class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-state-change group-open/cap:rotate-180"
+                                        aria-hidden="true">expand_more</span>
+                                </summary>
+                                <div
+                                    class="px-gutter-md py-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+                                    <span class="font-body text-body-md text-light-on-surface-variant">Protección a la
+                                        familia, seguridad social, salud, cultura, medio ambiente y vivienda.</span>
+                                    <button type="button" data-jump-article="39"
+                                        class="font-label text-label-sm text-light-primary hover:underline shrink-0">Abrir
+                                        Art. 39</button>
+                                </div>
+                            </details>
+
+                            <!-- Capítulo IV -->
+                            <details
+                                class="group/cap rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+                                <summary
+                                    class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm cursor-pointer list-none hover:bg-light-surface-container-low">
+                                    <div class="flex flex-wrap items-center gap-gutter-md">
+                                        <span
+                                            class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums"
+                                            data-design-text-token="mono-sm">Arts. 53–54</span>
+                                        <span class="font-label text-label-lg text-light-on-surface"
+                                            data-design-text-token="label-lg">Capítulo IV. De las garantías de las
+                                            libertades y derechos fundamentales</span>
+                                    </div>
+                                    <span
+                                        class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-state-change group-open/cap:rotate-180"
+                                        aria-hidden="true">expand_more</span>
+                                </summary>
+                                <div
+                                    class="px-gutter-md py-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+                                    <span class="font-body text-body-md text-light-on-surface-variant">Niveles de tutela
+                                        judicial, recurso de amparo y figura del Defensor del Pueblo.</span>
+                                    <button type="button" data-jump-article="53"
+                                        class="font-label text-label-sm text-light-primary hover:underline shrink-0">Abrir
+                                        Art. 53</button>
+                                </div>
+                            </details>
+
+                            <!-- Capítulo V -->
+                            <details
+                                class="group/cap rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+                                <summary
+                                    class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm cursor-pointer list-none hover:bg-light-surface-container-low">
+                                    <div class="flex flex-wrap items-center gap-gutter-md">
+                                        <span
+                                            class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums"
+                                            data-design-text-token="mono-sm">Art. 55</span>
+                                        <span class="font-label text-label-lg text-light-on-surface"
+                                            data-design-text-token="label-lg">Capítulo V. De la suspensión de los
+                                            derechos y libertades</span>
+                                    </div>
+                                    <span
+                                        class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-state-change group-open/cap:rotate-180"
+                                        aria-hidden="true">expand_more</span>
+                                </summary>
+                                <div
+                                    class="px-gutter-md py-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+                                    <span class="font-body text-body-md text-light-on-surface-variant">Estados de
+                                        excepción y sitio, y suspensión individualizada en bandas armadas.</span>
+                                    <button type="button" data-jump-article="55"
+                                        class="font-label text-label-sm text-light-primary hover:underline shrink-0">Abrir
+                                        Art. 55</button>
+                                </div>
+                            </details>
+                        </div>
+                    </details>
+
+                    <!-- Título II -->
+                    <details data-title-id="titulo-2"
+                        class="group rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+                        <summary
+                            class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md cursor-pointer list-none hover:bg-light-surface-container-low">
+                            <div class="flex flex-wrap items-center gap-gutter-md min-w-0">
+                                <span
+                                    class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary font-mono text-mono-sm tabular-nums shrink-0"
+                                    data-design-text-token="mono-sm">Arts. 56–65</span>
+                                <span class="font-title text-title-md text-light-on-surface"
+                                    data-design-text-token="title-md">Título II. De la Corona</span>
+                            </div>
+                            <span
+                                class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0"
+                                aria-hidden="true">expand_more</span>
+                        </summary>
+                        <div
+                            class="px-gutter-lg py-gutter-md border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-gutter-md">
+                            <p class="font-body text-body-md text-light-on-surface-variant"
+                                data-design-text-token="body-md">Sin capítulos. Jefatura del Estado, sucesión, regencia,
+                                funciones del Rey y refrendo.</p>
+                            <button type="button" data-jump-article="56"
+                                class="font-label text-label-sm text-light-primary hover:underline shrink-0">Abrir Art.
+                                56</button>
+                        </div>
+                    </details>
+
+                    <!-- Título III -->
+                    <details data-title-id="titulo-3"
+                        class="group rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+                        <summary
+                            class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md cursor-pointer list-none hover:bg-light-surface-container-low">
+                            <div class="flex flex-wrap items-center gap-gutter-md min-w-0">
+                                <span
+                                    class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary font-mono text-mono-sm tabular-nums shrink-0"
+                                    data-design-text-token="mono-sm">Arts. 66–96</span>
+                                <span class="font-title text-title-md text-light-on-surface"
+                                    data-design-text-token="title-md">Título III. De las Cortes Generales</span>
+                            </div>
+                            <span
+                                class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0"
+                                aria-hidden="true">expand_more</span>
+                        </summary>
+                        <div
+                            class="p-gutter-md border-t border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-xs">
+                            <div
+                                class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant">
+                                <div class="flex items-center gap-gutter-md">
+                                    <span
+                                        class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums">Arts.
+                                        66–80</span>
+                                    <span class="font-label text-label-lg text-light-on-surface">Capítulo I. De las
+                                        Cámaras</span>
+                                </div>
+                                <button type="button" data-jump-article="66"
+                                    class="font-label text-label-sm text-light-primary hover:underline shrink-0">Abrir
+                                    Art. 66</button>
+                            </div>
+                            <div
+                                class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant">
+                                <div class="flex items-center gap-gutter-md">
+                                    <span
+                                        class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums">Arts.
+                                        81–92</span>
+                                    <span class="font-label text-label-lg text-light-on-surface">Capítulo II. De la
+                                        elaboración de las leyes</span>
+                                </div>
+                                <button type="button" data-jump-article="81"
+                                    class="font-label text-label-sm text-light-primary hover:underline shrink-0">Abrir
+                                    Art. 81</button>
+                            </div>
+                            <div
+                                class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant">
+                                <div class="flex items-center gap-gutter-md">
+                                    <span
+                                        class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums">Arts.
+                                        93–96</span>
+                                    <span class="font-label text-label-lg text-light-on-surface">Capítulo III. De los
+                                        Tratados Internacionales</span>
+                                </div>
+                                <button type="button" data-jump-article="93"
+                                    class="font-label text-label-sm text-light-primary hover:underline shrink-0">Abrir
+                                    Art. 93</button>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Título IV -->
+                    <details data-title-id="titulo-4"
+                        class="group rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+                        <summary
+                            class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md cursor-pointer list-none hover:bg-light-surface-container-low">
+                            <div class="flex flex-wrap items-center gap-gutter-md min-w-0">
+                                <span
+                                    class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary font-mono text-mono-sm tabular-nums shrink-0"
+                                    data-design-text-token="mono-sm">Arts. 97–107</span>
+                                <span class="font-title text-title-md text-light-on-surface"
+                                    data-design-text-token="title-md">Título IV. Del Gobierno y de la
+                                    Administración</span>
+                            </div>
+                            <span
+                                class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0"
+                                aria-hidden="true">expand_more</span>
+                        </summary>
+                        <div
+                            class="px-gutter-lg py-gutter-md border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-gutter-md">
+                            <p class="font-body text-body-md text-light-on-surface-variant">Composición del Gobierno,
+                                investidura, principios de la Administración Pública y Consejo de Estado.</p>
+                            <button type="button" data-jump-article="97"
+                                class="font-label text-label-sm text-light-primary hover:underline shrink-0">Abrir Art.
+                                97</button>
+                        </div>
+                    </details>
+
+                    <!-- Título V -->
+                    <details data-title-id="titulo-5"
+                        class="group rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+                        <summary
+                            class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md cursor-pointer list-none hover:bg-light-surface-container-low">
+                            <div class="flex flex-wrap items-center gap-gutter-md min-w-0">
+                                <span
+                                    class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary font-mono text-mono-sm tabular-nums shrink-0"
+                                    data-design-text-token="mono-sm">Arts. 108–116</span>
+                                <span class="font-title text-title-md text-light-on-surface"
+                                    data-design-text-token="title-md">Título V. De las relaciones entre el Gobierno y
+                                    las Cortes Generales</span>
+                            </div>
+                            <span
+                                class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0"
+                                aria-hidden="true">expand_more</span>
+                        </summary>
+                        <div
+                            class="px-gutter-lg py-gutter-md border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-gutter-md">
+                            <p class="font-body text-body-md text-light-on-surface-variant">Cuestión de confianza,
+                                moción de censura, disolución de las Cámaras y estados de alarma, excepción y sitio.</p>
+                            <button type="button" data-jump-article="108"
+                                class="font-label text-label-sm text-light-primary hover:underline shrink-0">Abrir Art.
+                                108</button>
+                        </div>
+                    </details>
+
+                    <!-- Título VI -->
+                    <details data-title-id="titulo-6"
+                        class="group rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+                        <summary
+                            class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md cursor-pointer list-none hover:bg-light-surface-container-low">
+                            <div class="flex flex-wrap items-center gap-gutter-md min-w-0">
+                                <span
+                                    class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary font-mono text-mono-sm tabular-nums shrink-0"
+                                    data-design-text-token="mono-sm">Arts. 117–127</span>
+                                <span class="font-title text-title-md text-light-on-surface"
+                                    data-design-text-token="title-md">Título VI. Del Poder Judicial</span>
+                            </div>
+                            <span
+                                class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0"
+                                aria-hidden="true">expand_more</span>
+                        </summary>
+                        <div
+                            class="px-gutter-lg py-gutter-md border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-gutter-md">
+                            <p class="font-body text-body-md text-light-on-surface-variant">Independencia judicial,
+                                CGPJ, Tribunal Supremo, Ministerio Fiscal y jurado.</p>
+                            <button type="button" data-jump-article="117"
+                                class="font-label text-label-sm text-light-primary hover:underline shrink-0">Abrir Art.
+                                117</button>
+                        </div>
+                    </details>
+
+                    <!-- Título VII -->
+                    <details data-title-id="titulo-7"
+                        class="group rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+                        <summary
+                            class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md cursor-pointer list-none hover:bg-light-surface-container-low">
+                            <div class="flex flex-wrap items-center gap-gutter-md min-w-0">
+                                <span
+                                    class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary font-mono text-mono-sm tabular-nums shrink-0"
+                                    data-design-text-token="mono-sm">Arts. 128–136</span>
+                                <span class="font-title text-title-md text-light-on-surface"
+                                    data-design-text-token="title-md">Título VII. Economía y Hacienda</span>
+                            </div>
+                            <span
+                                class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0"
+                                aria-hidden="true">expand_more</span>
+                        </summary>
+                        <div
+                            class="px-gutter-lg py-gutter-md border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-gutter-md">
+                            <p class="font-body text-body-md text-light-on-surface-variant">Potestad tributaria,
+                                Presupuestos Generales del Estado, estabilidad presupuestaria y Tribunal de Cuentas.</p>
+                            <button type="button" data-jump-article="128"
+                                class="font-label text-label-sm text-light-primary hover:underline shrink-0">Abrir Art.
+                                128</button>
+                        </div>
+                    </details>
+
+                    <!-- Título VIII -->
+                    <details data-title-id="titulo-8"
+                        class="group rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+                        <summary
+                            class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md cursor-pointer list-none hover:bg-light-surface-container-low">
+                            <div class="flex flex-wrap items-center gap-gutter-md min-w-0">
+                                <span
+                                    class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary font-mono text-mono-sm tabular-nums shrink-0"
+                                    data-design-text-token="mono-sm">Arts. 137–158</span>
+                                <span class="font-title text-title-md text-light-on-surface"
+                                    data-design-text-token="title-md">Título VIII. De la Organización Territorial del
+                                    Estado</span>
+                            </div>
+                            <span
+                                class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0"
+                                aria-hidden="true">expand_more</span>
+                        </summary>
+                        <div
+                            class="p-gutter-md border-t border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-xs">
+                            <div
+                                class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant">
+                                <div class="flex items-center gap-gutter-md">
+                                    <span
+                                        class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums">Arts.
+                                        137–139</span>
+                                    <span class="font-label text-label-lg text-light-on-surface">Capítulo I. Principios
+                                        generales</span>
+                                </div>
+                                <button type="button" data-jump-article="137"
+                                    class="font-label text-label-sm text-light-primary hover:underline shrink-0">Abrir
+                                    Art. 137</button>
+                            </div>
+                            <div
+                                class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant">
+                                <div class="flex items-center gap-gutter-md">
+                                    <span
+                                        class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums">Arts.
+                                        140–142</span>
+                                    <span class="font-label text-label-lg text-light-on-surface">Capítulo II. De la
+                                        Administración Local</span>
+                                </div>
+                                <button type="button" data-jump-article="140"
+                                    class="font-label text-label-sm text-light-primary hover:underline shrink-0">Abrir
+                                    Art. 140</button>
+                            </div>
+                            <div
+                                class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant">
+                                <div class="flex items-center gap-gutter-md">
+                                    <span
+                                        class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums">Arts.
+                                        143–158</span>
+                                    <span class="font-label text-label-lg text-light-on-surface">Capítulo III. De las
+                                        Comunidades Autónomas</span>
+                                </div>
+                                <button type="button" data-jump-article="143"
+                                    class="font-label text-label-sm text-light-primary hover:underline shrink-0">Abrir
+                                    Art. 143</button>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Título IX -->
+                    <details data-title-id="titulo-9"
+                        class="group rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+                        <summary
+                            class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md cursor-pointer list-none hover:bg-light-surface-container-low">
+                            <div class="flex flex-wrap items-center gap-gutter-md min-w-0">
+                                <span
+                                    class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary font-mono text-mono-sm tabular-nums shrink-0"
+                                    data-design-text-token="mono-sm">Arts. 159–165</span>
+                                <span class="font-title text-title-md text-light-on-surface"
+                                    data-design-text-token="title-md">Título IX. Del Tribunal Constitucional</span>
+                            </div>
+                            <span
+                                class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0"
+                                aria-hidden="true">expand_more</span>
+                        </summary>
+                        <div
+                            class="px-gutter-lg py-gutter-md border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-gutter-md">
+                            <p class="font-body text-body-md text-light-on-surface-variant">Composición (12
+                                magistrados), competencias, recurso de inconstitucionalidad y amparo.</p>
+                            <button type="button" data-jump-article="159"
+                                class="font-label text-label-sm text-light-primary hover:underline shrink-0">Abrir Art.
+                                159</button>
+                        </div>
+                    </details>
+
+                    <!-- Título X -->
+                    <details data-title-id="titulo-10"
+                        class="group rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+                        <summary
+                            class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md cursor-pointer list-none hover:bg-light-surface-container-low">
+                            <div class="flex flex-wrap items-center gap-gutter-md min-w-0">
+                                <span
+                                    class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary font-mono text-mono-sm tabular-nums shrink-0"
+                                    data-design-text-token="mono-sm">Arts. 166–169</span>
+                                <span class="font-title text-title-md text-light-on-surface"
+                                    data-design-text-token="title-md">Título X. De la reforma constitucional</span>
+                            </div>
+                            <span
+                                class="material-symbols-outlined text-light-on-surface-variant transition-transform duration-state-change group-open:rotate-180 shrink-0"
+                                aria-hidden="true">expand_more</span>
+                        </summary>
+                        <div
+                            class="px-gutter-lg py-gutter-md border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-gutter-md">
+                            <p class="font-body text-body-md text-light-on-surface-variant">Iniciativa de reforma,
+                                procedimiento ordinario (Art. 167), procedimiento agravado (Art. 168) y límites
+                                temporales.</p>
+                            <button type="button" data-jump-article="166"
+                                class="font-label text-label-sm text-light-primary hover:underline shrink-0">Abrir Art.
+                                166</button>
+                        </div>
+                    </details>
+                </div>
+            </section>
+        </main>
+
+        <!-- Interactive Article Carousel Dialog -->
+        <dialog id="article-carousel-dialog" data-component-id="modal-standard" data-component-type="modal"
+            data-component-variant="standard" aria-labelledby="modal-article-title"
+            aria-describedby="modal-article-breadcrumb modal-article-body"
+            class="rounded-xl bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-2xl w-full max-w-2xl p-0 overflow-hidden">
+            <header
+                class="flex items-start justify-between gap-gutter-md px-gutter-lg py-gutter-md border-b border-light-outline-variant bg-light-surface-container-low">
+                <div class="flex flex-col gap-gutter-xs">
+                    <p id="modal-article-breadcrumb" class="font-label text-label-sm text-light-primary"
+                        data-design-text-token="label-sm">Título I · Capítulo II</p>
+                    <h2 id="modal-article-title" class="font-headline text-headline-md text-light-on-surface"
+                        data-design-text-token="headline-md">Artículo 14 · Igualdad ante la ley</h2>
+                </div>
+                <button id="btn-close-dialog" type="button" aria-label="Cerrar diálogo"
+                    class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+                </button>
+            </header>
+
+            <div id="modal-article-body" class="p-gutter-lg">
+                <section aria-label="Carrusel de artículos" aria-roledescription="carousel"
+                    data-component-id="carousel-default" data-component-type="carousel" data-component-variant="default"
+                    class="flex flex-col gap-gutter-lg">
+                    <div aria-live="polite"
+                        class="min-h-[160px] flex flex-col justify-center gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+                        <div class="flex items-center justify-between gap-gutter-sm">
+                            <span id="carousel-article-badge"
+                                class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-mono text-mono-sm tabular-nums">Art.
+                                14 de 169</span>
+                            <span id="carousel-article-scope"
+                                class="font-mono text-mono-sm text-light-on-surface-variant">Pórtico Cap. II</span>
+                        </div>
+                        <p id="carousel-article-text" class="font-body text-body-lg text-light-on-surface text-pretty"
+                            data-design-text-token="body-lg">
+                            Los españoles son iguales ante la ley, sin que pueda prevalecer discriminación alguna por
+                            razón de nacimiento, raza, sexo, religión, opinión o cualquier otra condición o
+                            circunstancia personal o social.
+                        </p>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-gutter-md">
+                        <button id="btn-prev-article" type="button" aria-label="Artículo anterior"
+                            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container">
+                            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+                            <span>Anterior</span>
+                        </button>
+
+                        <span id="carousel-counter"
+                            class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">14 / 169</span>
+
+                        <button id="btn-next-article" type="button" aria-label="Siguiente artículo"
+                            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+                            <span>Siguiente</span>
+                            <span class="material-symbols-outlined text-title-md"
+                                aria-hidden="true">arrow_forward</span>
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </dialog>
+
+        <!-- Footer -->
+        <footer class="border-t border-light-outline-variant bg-light-surface-container-lowest">
+            <div
+                class="max-w-5xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                    Constitución Española de 1978 · Texto consolidado para estudio
+                </p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+                    Atajo en carrusel: ← Anterior · → Siguiente · Esc Cerrar
+                </p>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        (function () {
+            const sampleArticles = {
+                1: { title: 'Estado social y democrático de Derecho', breadcrumb: 'Título Preliminar', scope: 'Arts. 1–9', text: '1. España se constituye en un Estado social y democrático de Derecho, que propugna como valores superiores de su ordenamiento jurídico la libertad, la justicia, la igualdad y el pluralismo político. 2. La soberanía nacional reside en el pueblo español, del que emanan los poderes del Estado. 3. La forma política del Estado español es la Monarquía parlamentaria.' },
+                10: { title: 'Dignidad de la persona', breadcrumb: 'Título I · Pórtico', scope: 'Art. 10', text: '1. La dignidad de la persona, los derechos inviolables que le son inherentes, el libre desarrollo de la personalidad, el respeto a la ley y a los derechos de los demás son fundamento del orden político y de la paz social.' },
+                11: { title: 'Nacionalidad española', breadcrumb: 'Título I · Capítulo I', scope: 'Arts. 11–13', text: '1. La nacionalidad española se adquiere, se conserva y se pierde de acuerdo con lo establecido por la ley. 2. Ningún español de origen podrá ser privado de su nacionalidad.' },
+                14: { title: 'Igualdad ante la ley', breadcrumb: 'Título I · Capítulo II', scope: 'Pórtico Cap. II', text: 'Los españoles son iguales ante la ley, sin que pueda prevalecer discriminación alguna por razón de nacimiento, raza, sexo, religión, opinión o cualquier otra condición o circunstancia personal o social.' },
+                15: { title: 'Derecho a la vida', breadcrumb: 'Título I · Capítulo II · Sección 1.ª', scope: 'Arts. 15–29', text: 'Todos tienen derecho a la vida y a la integridad física y moral, sin que, en ningún caso, puedan ser sometidos a tortura ni a penas o tratos inhumanos o degradantes. Queda abolida la pena de muerte, salvo lo que puedan disponer las leyes penales militares para tiempos de guerra.' },
+                53: { title: 'Garantías de las libertades y derechos', breadcrumb: 'Título I · Capítulo IV', scope: 'Arts. 53–54', text: '1. Los derechos y libertades reconocidos en el Capítulo segundo del presente Título vinculan a todos los poderes públicos. Sólo por ley, que en todo caso deberá respetar su contenido esencial, podrá regularse el ejercicio de tales derechos y libertades.' },
+                55: { title: 'Suspensión de derechos y libertades', breadcrumb: 'Título I · Capítulo V', scope: 'Art. 55', text: '1. Los derechos reconocidos en los artículos 17, 18, apartados 2 y 3, artículos 19, 20, apartados 1, a) y d), y 5, artículos 21, 28, apartado 2, y artículo 37, apartado 2, podrán ser suspendidos cuando se acuerde la declaración del estado de excepción o de sitio.' },
+                117: { title: 'Principios del Poder Judicial', breadcrumb: 'Título VI · Del Poder Judicial', scope: 'Arts. 117–127', text: '1. La justicia emana del pueblo y se administra en nombre del Rey por Jueces y Magistrados integrantes del poder judicial, independientes, inamovibles, responsables y sometidos únicamente al imperio de la ley.' },
+                155: { title: 'Control extraordinario sobre las CC.AA.', breadcrumb: 'Título VIII · Capítulo III', scope: 'Arts. 143–158', text: '1. Si una Comunidad Autónoma no cumpliere las obligaciones que la Constitución u otras leyes le impongan, o actuare de forma que atente gravemente al interés general de España, el Gobierno, previo requerimiento al Presidente de la Comunidad Autónoma y, en el caso de no ser atendido, con la aprobación por mayoría absoluta del Senado, podrá adoptar las medidas necesarias.' }
+            };
+
+            let currentArticle = 14;
+            const dialog = document.getElementById('article-carousel-dialog');
+            const titleEl = document.getElementById('modal-article-title');
+            const breadcrumbEl = document.getElementById('modal-article-breadcrumb');
+            const badgeEl = document.getElementById('carousel-article-badge');
+            const scopeEl = document.getElementById('carousel-article-scope');
+            const textEl = document.getElementById('carousel-article-text');
+            const counterEl = document.getElementById('carousel-counter');
+
+            function getArticleData(num) {
+                if (sampleArticles[num]) return sampleArticles[num];
+                return {
+                    title: 'Contenido del artículo ' + num,
+                    breadcrumb: 'Constitución Española de 1978',
+                    scope: 'Art. ' + num,
+                    text: 'Texto íntegro del artículo ' + num + ' de la Constitución Española de 1978 disponible en la vista de lectura continua.'
+                };
+            }
+
+            function renderArticle(num) {
+                currentArticle = Math.max(1, Math.min(169, Number(num) || 1));
+                const data = getArticleData(currentArticle);
+                breadcrumbEl.textContent = data.breadcrumb;
+                titleEl.textContent = 'Artículo ' + currentArticle + ' · ' + data.title;
+                badgeEl.textContent = 'Art. ' + currentArticle + ' de 169';
+                scopeEl.textContent = data.scope;
+                textEl.textContent = data.text;
+                counterEl.textContent = currentArticle + ' / 169';
+            }
+
+            function openArticle(num) {
+                renderArticle(num);
+                if (dialog && typeof dialog.showModal === 'function' && !dialog.open) {
+                    dialog.showModal();
+                }
+            }
+
+            document.getElementById('article-search-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+                const val = document.getElementById('article-number-input').value;
+                openArticle(val || 14);
+            });
+
+            document.getElementById('btn-open-quick-search').addEventListener('click', function () {
+                openArticle(currentArticle);
+            });
+
+            document.querySelectorAll('[data-jump-article]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    openArticle(btn.getAttribute('data-jump-article'));
+                });
+            });
+
+            document.getElementById('btn-prev-article').addEventListener('click', function () {
+                renderArticle(currentArticle > 1 ? currentArticle - 1 : 169);
+            });
+
+            document.getElementById('btn-next-article').addEventListener('click', function () {
+                renderArticle(currentArticle < 169 ? currentArticle + 1 : 1);
+            });
+
+            document.getElementById('btn-close-dialog').addEventListener('click', function () {
+                dialog.close();
+            });
+
+            document.getElementById('btn-expand-all').addEventListener('click', function () {
+                document.querySelectorAll('#constitution-outline details').forEach(function (d) { d.open = true; });
+            });
+
+            document.getElementById('btn-collapse-all').addEventListener('click', function () {
+                document.querySelectorAll('#constitution-outline details').forEach(function (d) { d.open = false; });
+            });
+        })();
+    </script>
+
+
+</body>
+
+</html>
