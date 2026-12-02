@@ -1,12 +1,12 @@
 import type { Database } from '../lib/database.types';
 import { getSupabaseClient } from '../lib/supabase';
+import { ARTICLE_COUNT } from './articleConstants';
 
 export type Article = Pick<
   Database['public']['Tables']['articles']['Row'],
   'number' | 'title' | 'chapter' | 'section' | 'content'
 >;
 
-const ARTICLE_COUNT = 169;
 let articlesRequest: Promise<Article[]> | undefined;
 
 async function fetchArticles(): Promise<Article[]> {

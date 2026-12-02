@@ -1,31 +1,12 @@
-import { useState, type FormEvent } from 'react';
+import useArticleSearch from '../../hooks/useArticleSearch';
 
 interface ArticleSearchProps {
   onSelectArticle: (number: number) => void;
 }
 
 export default function ArticleSearch({ onSelectArticle }: ArticleSearchProps) {
-  const [articleNumber, setArticleNumber] = useState('');
-  const [errorMessage, setErrorMessage] = useState('');
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-
-    const value = articleNumber.trim();
-    if (!/^\d+$/.test(value)) {
-      setErrorMessage('Escribe un número de artículo.');
-      return;
-    }
-
-    const number = Number(value);
-    if (!Number.isInteger(number) || number < 1 || number > 169) {
-      setErrorMessage('El número debe estar entre 1 y 169.');
-      return;
-    }
-
-    setErrorMessage('');
-    onSelectArticle(number);
-  }
+  const { articleNumber, errorMessage, handleChange, handleSubmit } =
+    useArticleSearch(onSelectArticle);
 
   return (
     <section className="search-panel" aria-labelledby="search-panel-heading">
@@ -44,11 +25,8 @@ export default function ArticleSearch({ onSelectArticle }: ArticleSearchProps) {
             placeholder="Por ejemplo, 14"
             value={articleNumber}
             aria-invalid={Boolean(errorMessage)}
-            aria-describedby={errorMessage ? 'search-error' : 'search-hint'}
-            onChange={(event) => {
-              setArticleNumber(event.currentTarget.value);
-              if (errorMessage) setErrorMessage('');
-            }}
+            aria-describedby={errorMessage ? "search-error" : "search-hint"}
+            onChange={handleChange}
           />
           <button className="primary-button" type="submit">
             Ver artículo

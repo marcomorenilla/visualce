@@ -1,4 +1,5 @@
 import type { Article } from '../../data/articles';
+import { getAdjacentArticleNumbers } from '../../utils/articleNavigation';
 
 interface ArticleDetailProps {
   article: Article;
@@ -11,8 +12,8 @@ export default function ArticleDetail({
   onGoBack,
   onSelectArticle,
 }: ArticleDetailProps) {
-  const previousNumber = article.number - 1;
-  const nextNumber = article.number + 1;
+  const { previous: previousNumber, next: nextNumber, last } =
+    getAdjacentArticleNumbers(article.number);
 
   return (
     <main className="page-main">
@@ -65,12 +66,12 @@ export default function ArticleDetail({
           <button
             className="secondary-button next-button"
             type="button"
-            aria-label={`Artículo siguiente${nextNumber <= 169 ? `, ${nextNumber}` : ''}`}
-            disabled={nextNumber > 169}
+            aria-label={`Artículo siguiente${nextNumber <= last ? `, ${nextNumber}` : ''}`}
+            disabled={nextNumber > last}
             onClick={() => onSelectArticle(nextNumber)}
           >
             <span className="nav-caption">Siguiente</span>
-            <span>{nextNumber <= 169 ? `Artículo ${nextNumber}` : 'Último artículo'}</span>
+            <span>{nextNumber <= last ? `Artículo ${nextNumber}` : 'Último artículo'}</span>
           </button>
         </nav>
       </article>
