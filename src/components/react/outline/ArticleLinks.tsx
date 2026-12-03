@@ -18,7 +18,7 @@ export default function ArticleLinks({
         <li key={article.number}>
           <a
             className="outline-article-link"
-            href={`?articulo=${article.number}`}
+            href={`/search?articulo=${article.number}`}
             aria-label={`Abrir artículo ${article.number}`}
             onClick={(event) =>
               handleArticleLinkClick(event, article.number, onSelectArticle)

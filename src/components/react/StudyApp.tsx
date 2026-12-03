@@ -8,9 +8,8 @@ export default function StudyApp() {
     route,
     loadState,
     articlesByNumber,
-    navigateToSearch,
+    navigateToHome,
     navigateToArticle,
-    handleBrandClick,
     retry,
   } = useStudyApp();
 
@@ -42,7 +41,7 @@ export default function StudyApp() {
         </section>
       </main>
     );
-  } else if (route.kind === 'search') {
+  } else if (route.kind === 'home') {
     pageContent = (
       <main className="page-main">
         <section className="search-page" aria-labelledby="search-heading">
@@ -74,8 +73,8 @@ export default function StudyApp() {
           <h1 id="route-heading" tabIndex={-1}>
             No existe ese artículo
           </h1>
-          <p>El número de artículo debe estar entre 1 y 169.</p>
-          <button className="primary-button" type="button" onClick={navigateToSearch}>
+          <p>Indica un artículo válido, del 1 al 169, para consultar sus resultados.</p>
+          <button className="primary-button" type="button" onClick={navigateToHome}>
             Volver al buscador
           </button>
         </section>
@@ -86,7 +85,7 @@ export default function StudyApp() {
     pageContent = article ? (
       <ArticleDetail
         article={article}
-        onGoBack={navigateToSearch}
+        onGoBack={navigateToHome}
         onSelectArticle={navigateToArticle}
       />
     ) : (
@@ -96,7 +95,7 @@ export default function StudyApp() {
             No existe ese artículo
           </h1>
           <p>El artículo solicitado no está disponible en los datos cargados.</p>
-          <button className="primary-button" type="button" onClick={navigateToSearch}>
+          <button className="primary-button" type="button" onClick={navigateToHome}>
             Volver al buscador
           </button>
         </section>
@@ -110,7 +109,6 @@ export default function StudyApp() {
         <a
           className="brand-link"
           href="/"
-          onClick={handleBrandClick}
         >
           <span className="brand-mark" aria-hidden="true">
             CE
@@ -120,11 +118,6 @@ export default function StudyApp() {
             <span className="brand-caption">Guía de estudio</span>
           </span>
         </a>
-        {route.kind === 'article' && (
-          <button className="header-action" type="button" onClick={navigateToSearch}>
-            Buscar otro artículo
-          </button>
-        )}
       </header>
       {pageContent}
       <footer className="site-footer">

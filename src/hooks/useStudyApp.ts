@@ -4,10 +4,9 @@ import {
   useMemo,
   useRef,
   useState,
-  type MouseEvent,
 } from 'react';
 import { loadArticles, type Article } from '../data/articles';
-import { routeFromSearch, type Route } from '../utils/studyRoute';
+import { routeFromLocation, type Route } from '../utils/studyRoute';
 
 export type LoadState =
   | { kind: 'loading' }
@@ -17,12 +16,12 @@ export type LoadState =
 export default function useStudyApp() {
   const [route, setRoute] = useState<Route>(() =>
     typeof window === 'undefined'
-      ? { kind: 'search' }
-      : routeFromSearch(window.location.search),
+      ? { kind: 'home' }
+      : routeFromLocation(window.location.pathname, window.location.search),
   );
   const [loadState, setLoadState] = useState<LoadState>({ kind: 'loading' });
   const [retryCount, setRetryCount] = useState(0);
-  const shouldFocusView = useRef(route.kind !== 'search');
+  const shouldFocusView = useRef(route.kind !== 'home');
 
   useEffect(() => {
     let active = true;
@@ -49,7 +48,7 @@ export default function useStudyApp() {
   useEffect(() => {
     function handlePopState() {
       shouldFocusView.current = true;
-      setRoute(routeFromSearch(window.location.search));
+      setRoute(routeFromLocation(window.location.pathname, window.location.search));
     }
 
     window.addEventListener('popstate', handlePopState);
@@ -62,7 +61,7 @@ export default function useStudyApp() {
     const headingId =
       route.kind === 'article'
         ? 'article-heading'
-        : route.kind === 'search'
+        : route.kind === 'home'
           ? 'search-heading'
           : 'route-heading';
     document.getElementById(headingId)?.focus();
@@ -74,28 +73,17 @@ export default function useStudyApp() {
     return new Map(loadState.articles.map((article) => [article.number, article]));
   }, [loadState]);
 
-  const navigateToSearch = useCallback(() => {
-    const url = new URL(window.location.href);
-    url.searchParams.delete('articulo');
-    window.history.pushState({}, '', url.toString());
+  const navigateToHome = useCallback(() => {
+    window.history.pushState({}, '', '/');
     shouldFocusView.current = true;
-    setRoute({ kind: 'search' });
+    setRoute({ kind: 'home' });
   }, []);
 
   const navigateToArticle = useCallback((number: number) => {
-    const url = new URL(window.location.href);
-    url.searchParams.set('articulo', String(number));
-    window.history.pushState({}, '', url.toString());
+    window.history.pushState({}, '', `/search?articulo=${number}`);
     shouldFocusView.current = true;
     setRoute({ kind: 'article', number });
   }, []);
-  const handleBrandClick = useCallback(
-    (event: MouseEvent<HTMLAnchorElement>) => {
-      event.preventDefault();
-      navigateToSearch();
-    },
-    [navigateToSearch],
-  );
   const retry = useCallback(() => {
     setRetryCount((count) => count + 1);
   }, []);
@@ -104,9 +92,8 @@ export default function useStudyApp() {
     route,
     loadState,
     articlesByNumber,
-    navigateToSearch,
+    navigateToHome,
     navigateToArticle,
-    handleBrandClick,
     retry,
   };
 }

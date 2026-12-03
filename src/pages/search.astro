@@ -1,0 +1,11 @@
+---
+import StudyApp from '../components/react/StudyApp';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+  <StudyApp client:only="react" />
+  <noscript>
+    <p class="noscript-message">Activa JavaScript para consultar los artículos.</p>
+  </noscript>
+</Layout>
