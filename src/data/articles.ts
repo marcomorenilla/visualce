@@ -2,6 +2,7 @@ import type { Database } from '../lib/database.types';
 import { getSupabaseClient } from '../lib/supabase';
 import { ARTICLE_COUNT } from './articleConstants';
 
+/** Campos de artículo que la interfaz necesita leer desde Supabase. */
 export type Article = Pick<
   Database['public']['Tables']['articles']['Row'],
   'number' | 'title' | 'chapter' | 'section' | 'content' | 'summary'
@@ -9,6 +10,7 @@ export type Article = Pick<
 
 let articlesRequest: Promise<Article[]> | undefined;
 
+/** Lee los artículos ordenados y comprueba que la colección esté completa y consecutiva. */
 async function fetchArticles(): Promise<Article[]> {
   const { data, error } = await getSupabaseClient()
     .from('articles')
@@ -47,6 +49,10 @@ async function fetchArticles(): Promise<Article[]> {
   return data;
 }
 
+/**
+ * Carga los artículos compartiendo una petición en curso entre consumidores.
+ * Si falla, descarta la promesa almacenada para permitir un reintento posterior.
+ */
 export function loadArticles(): Promise<Article[]> {
   if (!articlesRequest) {
     articlesRequest = fetchArticles().catch((error: unknown) => {

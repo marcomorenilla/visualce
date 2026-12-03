@@ -7,6 +7,7 @@ interface ArticleDetailProps {
   onSelectArticle: (number: number) => void;
 }
 
+/** Muestra el texto, contexto y navegación secuencial de un artículo. */
 export default function ArticleDetail({
   article,
   onGoBack,

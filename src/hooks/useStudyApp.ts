@@ -13,6 +13,7 @@ export type LoadState =
   | { kind: 'ready'; articles: Article[] }
   | { kind: 'error'; message: string };
 
+/** Coordina la carga de artículos, la ruta actual y la navegación del lector. */
 export default function useStudyApp() {
   const [route, setRoute] = useState<Route>(() =>
     typeof window === 'undefined'
@@ -41,6 +42,7 @@ export default function useStudyApp() {
       });
 
     return () => {
+      // Evita actualizar estado si la petición termina después de desmontar el hook.
       active = false;
     };
   }, [retryCount]);
@@ -58,6 +60,7 @@ export default function useStudyApp() {
   useEffect(() => {
     if (loadState.kind !== 'ready' || !shouldFocusView.current) return;
 
+    // Al cambiar de ruta, mueve el foco al título principal para orientar a usuarios de teclado.
     const headingId =
       route.kind === 'article'
         ? 'article-heading'

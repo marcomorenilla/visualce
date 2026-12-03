@@ -7,6 +7,7 @@ interface ConstitutionOutlineProps {
   onSelectArticle: (number: number) => void;
 }
 
+/** Presenta el índice jerárquico y los controles para expandir o contraer sus nodos. */
 export default function ConstitutionOutline({
   articles,
   onSelectArticle,

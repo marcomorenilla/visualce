@@ -16,6 +16,7 @@ interface DisclosureProps {
   children: ReactNode;
 }
 
+/** Renderiza un nodo plegable con su estado y panel enlazados para accesibilidad. */
 export default function Disclosure({
   id,
   label,

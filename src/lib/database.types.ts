@@ -1,3 +1,4 @@
+/** Tipos de las tablas expuestas por la Data API de Supabase que consume la aplicación. */
 export interface Database {
   public: {
     Tables: {
@@ -10,6 +11,7 @@ export interface Database {
           section: string | null;
           content: string;
           summary: string | null;
+          /** Columna generada para búsqueda de texto; no se escribe desde el cliente. */
           fts: string;
         };
         Insert: {
@@ -20,6 +22,7 @@ export interface Database {
           section?: string | null;
           content: string;
           summary?: string | null;
+          /** Columna generada por la base de datos. */
           fts?: never;
         };
         Update: {
@@ -30,6 +33,7 @@ export interface Database {
           section?: string | null;
           content?: string;
           summary?: string | null;
+          /** Columna generada por la base de datos. */
           fts?: never;
         };
         Relationships: [];

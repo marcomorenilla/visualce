@@ -4,6 +4,7 @@ import ConstitutionOutline from './ConstitutionOutline';
 import ArticleDetail from './ArticleDetail';
 import ArticleSearch from './ArticleSearch';
 
+/** Renderiza los estados de carga y las vistas que corresponden a la ruta activa. */
 export default function StudyApp() {
   const {
     route,

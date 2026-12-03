@@ -1,11 +1,13 @@
 import type { Article } from './articles';
 
+/** Límites inclusivos y cantidad de artículos asociados a un nodo del índice. */
 export interface ArticleRange {
   first: number;
   last: number;
   count: number;
 }
 
+/** Artículos asignados directamente a una sección, sin subdivisiones adicionales. */
 export interface StructureSection {
   id: string;
   name: string;
@@ -13,6 +15,7 @@ export interface StructureSection {
   articles: Article[];
 }
 
+/** Artículos del capítulo no asignados a una de sus secciones. */
 export interface StructureChapter {
   id: string;
   name: string;
@@ -21,6 +24,7 @@ export interface StructureChapter {
   sections: StructureSection[];
 }
 
+/** Artículos del título no asignados a uno de sus capítulos. */
 export interface StructureTitle {
   id: string;
   name: string;
@@ -79,10 +83,16 @@ export function formatStructureName(name: string): string {
     .replace(/^SECCIÓN\b/u, 'Sección');
 }
 
+/** Presenta un rango como artículo único o como intervalo inclusivo. */
 export function formatArticleRange({ first, last }: ArticleRange): string {
   return first === last ? `Art. ${first}` : `Arts. ${first}–${last}`;
 }
 
+/**
+ * Agrupa los artículos según sus metadatos de título, capítulo y sección.
+ * Los artículos se conservan en el nivel donde están clasificados y cada rango
+ * de un nodo incluye también los artículos de sus descendientes.
+ */
 export function buildConstitutionStructure(articles: Article[]): StructureTitle[] {
   const titles = new Map<string, MutableTitle>();
 

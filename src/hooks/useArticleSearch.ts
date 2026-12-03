@@ -1,16 +1,24 @@
-import { useState, type FormEvent, type ChangeEvent } from 'react';
-import { ARTICLE_COUNT } from '../data/articleConstants';
+import {
+  useState,
+  type FormEvent,
+  type ChangeEvent,
+  type SyntheticEvent,
+} from "react";
+import { ARTICLE_COUNT } from "../data/articleConstants";
 
-export default function useArticleSearch(onSelectArticle: (number: number) => void) {
-  const [articleNumber, setArticleNumber] = useState('');
-  const [errorMessage, setErrorMessage] = useState('');
+/** Valida el número introducido y notifica la selección solo si pertenece al rango disponible. */
+export default function useArticleSearch(
+  onSelectArticle: (number: number) => void,
+) {
+  const [articleNumber, setArticleNumber] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const value = articleNumber.trim();
     if (!/^\d+$/.test(value)) {
-      setErrorMessage('Escribe un número de artículo.');
+      setErrorMessage("Escribe un número de artículo.");
       return;
     }
 
@@ -20,13 +28,13 @@ export default function useArticleSearch(onSelectArticle: (number: number) => vo
       return;
     }
 
-    setErrorMessage('');
+    setErrorMessage("");
     onSelectArticle(number);
   }
 
   function handleChange(event: ChangeEvent<HTMLInputElement>) {
     setArticleNumber(event.currentTarget.value);
-    if (errorMessage) setErrorMessage('');
+    if (errorMessage) setErrorMessage("");
   }
 
   return { articleNumber, errorMessage, handleChange, handleSubmit };

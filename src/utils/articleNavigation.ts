@@ -1,6 +1,7 @@
 import type { MouseEvent } from 'react';
 import { ARTICLE_COUNT } from '../data/articleConstants';
 
+/** Calcula los números adyacentes; los límites se aplican al deshabilitar controles. */
 export function getAdjacentArticleNumbers(articleNumber: number) {
   return {
     previous: articleNumber - 1,
@@ -9,6 +10,10 @@ export function getAdjacentArticleNumbers(articleNumber: number) {
   };
 }
 
+/**
+ * Intercepta solo clics principales sin modificadores para mantener la navegación
+ * interna; los clics con modificadores conservan el comportamiento nativo del enlace.
+ */
 export function handleArticleLinkClick(
   event: MouseEvent<HTMLAnchorElement>,
   articleNumber: number,

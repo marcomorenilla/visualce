@@ -5,6 +5,7 @@ export type Route =
   | { kind: 'article'; number: number }
   | { kind: 'not-found' };
 
+/** Resuelve la ruta de la aplicación a partir de la URL actual. */
 export function routeFromLocation(pathname: string, search: string): Route {
   const isSearchPage = pathname.replace(/\/+$/, '') === '/search';
   const hasArticleQuery = new URLSearchParams(search).has('articulo');
@@ -13,6 +14,7 @@ export function routeFromLocation(pathname: string, search: string): Route {
   return routeFromSearch(search);
 }
 
+/** Valida el parámetro `articulo` y devuelve la ruta de artículo o de no encontrado. */
 export function routeFromSearch(search: string): Route {
   const value = new URLSearchParams(search).get('articulo');
   if (value === null) return { kind: 'not-found' };
