@@ -9,6 +9,7 @@ export interface Database {
           chapter: string | null;
           section: string | null;
           content: string;
+          summary: string | null;
           fts: string;
         };
         Insert: {
@@ -18,6 +19,7 @@ export interface Database {
           chapter?: string | null;
           section?: string | null;
           content: string;
+          summary?: string | null;
           fts?: never;
         };
         Update: {
@@ -27,6 +29,7 @@ export interface Database {
           chapter?: string | null;
           section?: string | null;
           content?: string;
+          summary?: string | null;
           fts?: never;
         };
         Relationships: [];

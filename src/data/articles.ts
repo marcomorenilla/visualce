@@ -4,7 +4,7 @@ import { ARTICLE_COUNT } from './articleConstants';
 
 export type Article = Pick<
   Database['public']['Tables']['articles']['Row'],
-  'number' | 'title' | 'chapter' | 'section' | 'content'
+  'number' | 'title' | 'chapter' | 'section' | 'content' | 'summary'
 >;
 
 let articlesRequest: Promise<Article[]> | undefined;
@@ -12,7 +12,7 @@ let articlesRequest: Promise<Article[]> | undefined;
 async function fetchArticles(): Promise<Article[]> {
   const { data, error } = await getSupabaseClient()
     .from('articles')
-    .select('number, title, chapter, section, content')
+    .select('number, title, chapter, section, content, summary')
     .order('number', { ascending: true });
 
   if (error) {

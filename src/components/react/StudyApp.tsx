@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import useStudyApp from '../../hooks/useStudyApp';
 import ConstitutionOutline from './ConstitutionOutline';
 import ArticleDetail from './ArticleDetail';
@@ -103,6 +104,11 @@ export default function StudyApp() {
     );
   }
 
+  let pageKey: string = loadState.kind;
+  if (loadState.kind === 'ready') {
+    pageKey = route.kind === 'article' ? `article-${route.number}` : route.kind;
+  }
+
   return (
     <div className="site-shell">
       <header className="site-header">
@@ -119,7 +125,7 @@ export default function StudyApp() {
           </span>
         </a>
       </header>
-      {pageContent}
+      <Fragment key={pageKey}>{pageContent}</Fragment>
       <footer className="site-footer">
         Constitución Española de 1978 · Texto consolidado para estudio
       </footer>

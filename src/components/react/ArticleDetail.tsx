@@ -14,6 +14,13 @@ export default function ArticleDetail({
 }: ArticleDetailProps) {
   const { previous: previousNumber, next: nextNumber, last } =
     getAdjacentArticleNumbers(article.number);
+  const summary = article.summary?.trim();
+  const metadata = [
+    { label: 'Título', value: article.title },
+    ...(article.chapter ? [{ label: 'Capítulo', value: article.chapter }] : []),
+    ...(article.section ? [{ label: 'Sección', value: article.section }] : []),
+    { label: 'Número', value: String(article.number) },
+  ];
 
   return (
     <main className="page-main">
@@ -51,6 +58,45 @@ export default function ArticleDetail({
             <p className="article-text">{article.content}</p>
           </section>
         </div>
+
+        <section
+          className="article-information"
+          aria-label="Resumen y ficha técnica"
+        >
+          {summary && (
+            <aside className="article-summary" aria-labelledby="article-summary-heading">
+              <div className="article-information-heading">
+                <svg
+                  className="article-summary-icon"
+                  aria-hidden="true"
+                  focusable="false"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M9 18h6M10 22h4M8.2 14.5a7 7 0 1 1 7.6 0c-.9.6-1.3 1.4-1.3 2.5h-5c0-1.1-.4-1.9-1.3-2.5Z" />
+                </svg>
+                <h2 id="article-summary-heading">Resumen</h2>
+              </div>
+              <p>{summary}</p>
+            </aside>
+          )}
+
+          <section className="article-technical-sheet" aria-labelledby="article-metadata-heading">
+            <h2 id="article-metadata-heading">Ficha técnica</h2>
+            <dl>
+              {metadata.map(({ label, value }) => (
+                <div className="article-metadata-row" key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        </section>
 
         <nav className="article-navigation" aria-label="Navegación entre artículos">
           <button
